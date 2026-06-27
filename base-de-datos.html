@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base de datos — API Lab</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <nav class="console-nav">
+    <div class="console-brand">
+      <a href="index.html" style="display:block;">
+        <span class="tag">api lab</span>
+        <h1>Inicio</h1>
+      </a>
+    </div>
+
+    <div class="console-section-label">Endpoints</div>
+
+    <a class="console-link" href="geolocalizacion.html">
+      <span class="method">GET</span>
+      <span class="route">/geolocalizacion</span>
+      <span class="desc">Geolocation + Leaflet</span>
+    </a>
+    <a class="console-link active" href="base-de-datos.html">
+      <span class="method">CRUD</span>
+      <span class="route">/base-de-datos</span>
+      <span class="desc">JSONPlaceholder REST</span>
+    </a>
+    <a class="console-link" href="streaming.html">
+      <span class="method">GET</span>
+      <span class="route">/streaming</span>
+      <span class="desc">iTunes Search API</span>
+    </a>
+    <a class="console-link" href="redes-sociales.html">
+      <span class="method">GET</span>
+      <span class="route">/redes-sociales</span>
+      <span class="desc">Reddit public JSON</span>
+    </a>
+
+    <div class="console-footer">
+      4/4 conectados<br>
+    </div>
+  </nav>
+
+  <main>
+    <div class="request-bar">
+      <span class="verb" id="reqVerb">GET</span>
+      <span class="url" id="reqUrl">jsonplaceholder.typicode.com/posts</span>
+      <span class="status idle" id="reqStatus">idle</span>
+    </div>
+    <div class="request-meta">Carga inicial real desde la API; cada acción CRUD posterior se aplica al instante sobre los datos en memoria</div>
+
+    <div class="page-eyebrow">Base de datos</div>
+    <h2 class="page-title">Base de Datos<br>API REST.</h2>
+    <p class="page-intro">
+      La lista de publicaciones se carga primero desde JSONPlaceholder, una API
+      REST real. A partir de ahí, crear, editar y eliminar posts modifica de
+      verdad los datos en memoria del navegador: la lista cambia al instante y
+      el cambio se mantiene mientras no recargues la página, exactamente como
+      lo haría una base de datos real durante esa sesión.
+    </p>
+
+    <div class="panel">
+      <p class="panel-title">Crear (POST)</p>
+      <div class="row">4
+        <input type="text" id="createTitle" placeholder="Título">
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <input type="text" id="createBody" placeholder="Contenido">
+        <button class="btn" id="createBtn">Agregar publicación</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <p class="panel-title">Publicaciones (GET / PUT / DELETE en vivo)</p>
+      <div id="listResult" style="margin-top:6px;"></div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-label"></div>
+    </div>
+  </main>
+
+</div>
+
+<script src="js/base-de-datos.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geolocalización — API Lab</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+<div class="shell">
+
+  <nav class="console-nav">
+    <div class="console-brand">
+      <a href="index.html" style="display:block;">
+        <span class="tag">api lab</span>
+        <h1>Inicio</h1>
+      </a>
+    </div>
+
+    <div class="console-section-label">Endpoints</div>
+
+    <a class="console-link active" href="geolocalizacion.html">
+      <span class="method">GET</span>
+      <span class="route">/geolocalizacion</span>
+      <span class="desc">Geolocation + Leaflet</span>
+    </a>
+    <a class="console-link" href="base-de-datos.html">
+      <span class="method">CRUD</span>
+      <span class="route">/base-de-datos</span>
+      <span class="desc">JSONPlaceholder REST</span>
+    </a>
+    <a class="console-link" href="streaming.html">
+      <span class="method">GET</span>
+      <span class="route">/streaming</span>
+      <span class="desc">iTunes Search API</span>
+    </a>
+    <a class="console-link" href="redes-sociales.html">
+      <span class="method">GET</span>
+      <span class="route">/redes-sociales</span>
+      <span class="desc">Reddit public JSON</span>
+    </a>
+
+    <div class="console-footer">
+      4/4 conectados<br>
+    </div>
+  </nav>
+
+  <main>
+    <div class="request-bar">
+      <span class="verb">GET</span>
+      <span class="url" id="reqUrl">navigator.geolocation.getCurrentPosition()</span>
+      <span class="status idle" id="reqStatus">idle</span>
+    </div>
+    <div class="request-meta">Permiso del navegador → coordenadas → mapa renderizado con Leaflet sobre tiles de openstreetmap.org</div>
+
+    <div class="page-eyebrow">Geolocalización</div>
+    <h2 class="page-title">¿Dónde está<br>este dispositivo?</h2>
+    <p class="page-intro">
+      La Geolocation API del navegador entrega coordenadas crudas (latitud/longitud).
+      Esa pareja de números se usa para centrar un mapa real construido con
+      Leaflet, la librería JavaScript de código abierto más usada para mapas
+      interactivos, dibujado sobre los tiles (mosaicos de imagen) que sirve
+      OpenStreetMap — sin registrarte ni usar ninguna clave.
+    </p>
+
+    <div class="panel">
+      <p class="panel-title">Obtener ubicación actual</p>
+      <button class="btn" id="locateBtn">Detectar mi ubicación</button>
+
+      <div id="geoResult" style="margin-top:22px;"></div>
+      <div id="map" style="height: 360px; border-radius: 8px; margin-top:18px; display:none;"></div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-label"></div>
+    </div>
+  </main>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/geolocalizacion.js"></script>
+
+</body>
+</html>
